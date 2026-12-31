@@ -2,8 +2,8 @@
 Создаёт заглушки иконок (PNG) и звуков (WAV) по путям из config.py.
 Уже существующие файлы НЕ трогает (если не указан --force).
 
-    python make_assets.py          # создать недостающие
-    python make_assets.py --force  # пересоздать всё
+    python tools/make_assets.py          # создать недостающие
+    python tools/make_assets.py --force  # пересоздать всё
 
 Потом просто замените файлы своими (или поправьте пути в config.py).
 """
@@ -15,6 +15,10 @@ import wave
 from pathlib import Path
 
 import pygame
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 import config as C
 

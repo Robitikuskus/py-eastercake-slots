@@ -1,8 +1,8 @@
 """
 Расчёт вероятностей и RTP для текущих настроек из config.py.
 
-    python probabilities.py            # точный расчёт + Монте-Карло на 20 млн спинов
-    python probabilities.py 100000000  # другое число спинов Монте-Карло
+    python tools/probabilities.py            # точный расчёт + Монте-Карло на 20 млн спинов
+    python tools/probabilities.py 100000000  # другое число спинов Монте-Карло
 
 Нужен numpy (только для этого скрипта, самой игре он не нужен): pip install numpy
 
@@ -13,15 +13,20 @@
 Что оценивается Монте-Карло (с доверительным интервалом 95%):
   * распределение ИТОГОВОГО выигрыша (ступени WIN_TIERS), так как комбинации
     зависят друг от друга (общие клетки), и точная формула для суммы слишком громоздка,
-  * средний выигрыш и RTP С множителем за количество комбинаций (1 + 0.2*(n-1)).
+  * средний выигрыш и RTP С множителем за количество комбинаций (1 + COMBO_COUNT_BONUS*(n-1)).
 Монте-Карло одновременно проверяет точные цифры: они должны попасть в интервал.
 """
 from __future__ import annotations
 
 import sys
 from itertools import product
+from pathlib import Path
 
 import numpy as np
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 import config as C
 from engine import COLS, ROWS, payout, row_runs

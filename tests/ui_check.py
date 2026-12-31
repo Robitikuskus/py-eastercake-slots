@@ -1,8 +1,13 @@
-"""Безголовая проверка интерфейса: проигрывает спины с подстроенными исходами и сохраняет скриншоты в _shots/."""
+"""Безголовая проверка интерфейса: проигрывает спины с подстроенными исходами и сохраняет скриншоты в tests/_shots/."""
 import os
 os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
 os.environ.setdefault("SDL_AUDIODRIVER", "dummy")
+import sys
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 import pygame
 

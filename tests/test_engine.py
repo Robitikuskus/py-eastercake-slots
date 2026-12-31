@@ -1,5 +1,12 @@
 import random
+import sys
 import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+for p in (ROOT, ROOT / "tools"):
+    if str(p) not in sys.path:
+        sys.path.insert(0, str(p))
 
 import config as C
 import engine
@@ -79,20 +86,22 @@ class FindWins(unittest.TestCase):
         self.assertEqual(res.total, engine.payout(res.base_total, engine.combo_multiplier(n)))
 
     def test_combo_multiplier_by_count(self):
+        b = C.COMBO_COUNT_BONUS
         self.assertEqual(engine.combo_multiplier(0), 1)
         self.assertEqual(engine.combo_multiplier(1), 1)
-        self.assertAlmostEqual(engine.combo_multiplier(2), 1.2)
-        self.assertAlmostEqual(engine.combo_multiplier(3), 1.4)
-        self.assertAlmostEqual(engine.combo_multiplier(10), 2.8)
+        for n in range(2, 12):
+            self.assertAlmostEqual(engine.combo_multiplier(n), 1 + b * (n - 1))
+        self.assertGreater(engine.combo_multiplier(2), 1)
 
     def test_cross_of_two_diagonals_and_row(self):
-        """Две диагонали + ряд из трёх онигири: база 15, множитель 1.4, итог 20 (вниз до кратного 5)."""
+        """Две диагонали + ряд из трёх онигири: база 15, итог = 15 x множитель за 3 комб. (вниз до кратного 5)."""
         g = put(base(), [(0, 0), (1, 1), (2, 2), (2, 0), (0, 2)], "cherry")
         res = engine.SpinResult(g, find_wins(g, V, M))
         self.assertEqual(len(res.wins), 3)
         self.assertEqual(res.base_total, 15)
-        self.assertAlmostEqual(res.combo_multiplier, 1.4)
-        self.assertEqual(res.total, 20)
+        self.assertAlmostEqual(res.combo_multiplier, 1 + 2 * C.COMBO_COUNT_BONUS)
+        self.assertEqual(res.total, engine.payout(15, 1 + 2 * C.COMBO_COUNT_BONUS))
+        self.assertEqual(res.total % C.PAYOUT_STEP, 0)
 
     def test_single_win_not_changed_by_multiplier(self):
         g = put(base(), [(0, 1), (0, 2), (0, 3)], "bell")

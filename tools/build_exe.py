@@ -1,5 +1,5 @@
 """
-Сборка одного exe-файла (Windows):  python build_exe.py
+Сборка одного exe-файла (Windows):  python tools/build_exe.py
 Результат: dist\\<GAME_NAME>.exe (сейчас EasterCake.exe) - запускается без установленного Python.
 Нужно: pip install pyinstaller pygame-ce
 """
@@ -9,9 +9,11 @@ import subprocess
 import sys
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
 import config as C
 
-ROOT = Path(__file__).resolve().parent
 NAME = "".join(ch for ch in C.GAME_NAME if ch.isalnum() or ch in "-_") or "Game"   # имя exe берётся из config.GAME_NAME
 
 
@@ -35,7 +37,7 @@ def make_ico(png: Path, ico: Path):
 
 def main():
     if not (ROOT / "assets").is_dir():
-        subprocess.check_call([sys.executable, "make_assets.py"], cwd=ROOT)
+        subprocess.check_call([sys.executable, str(ROOT / "tools" / "make_assets.py")], cwd=ROOT)
     cmd = [sys.executable, "-m", "PyInstaller", "--noconfirm", "--clean", "--onefile", "--windowed",
            "--name", NAME, "--add-data", f"assets{';' if sys.platform == 'win32' else ':'}assets",
            "--exclude-module", "numpy", "--exclude-module", "tkinter"]

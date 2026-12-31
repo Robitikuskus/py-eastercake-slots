@@ -31,7 +31,7 @@ class SpinResult:
 
     @property
     def combo_multiplier(self) -> float:
-        """x1 за одну комбинацию, x1.2 за две, x1.4 за три и т.д."""
+        """x1 за одну комбинацию, дальше +COMBO_COUNT_BONUS за каждую следующую."""
         return combo_multiplier(len(self.wins))
 
     @property

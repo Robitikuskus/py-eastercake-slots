@@ -1,16 +1,22 @@
 """
 Какую цену за спин ставить: как часто казино уходит в минус и как часто игроки в плюсе.
 
-    python price_calc.py                 # таблица по ценам 4..8
-    python price_calc.py 5 5.5 6         # свои цены
+    python tools/price_calc.py                 # таблица по ценам 4..8
+    python tools/price_calc.py 5 5.5 6         # свои цены
 
 Берёт распределение выигрыша за спин из probabilities.py (Монте-Карло для обычных
 выигрышей + точный джекпот) и сворачивает его N раз (FFT) - получается распределение
 суммарных выплат за N спинов.
 """
 import sys
+from pathlib import Path
 
 import numpy as np
+
+ROOT = Path(__file__).resolve().parent.parent
+for p in (ROOT, ROOT / "tools"):
+    if str(p) not in sys.path:
+        sys.path.insert(0, str(p))
 
 import config as C
 import probabilities as P

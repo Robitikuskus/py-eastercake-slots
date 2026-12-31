@@ -608,7 +608,7 @@ class App:
         hint = (150, 156, 164)
         self.text("Выигрыш = цена x множитель", 16, hint, (W - 240, 606), max_w=206)
         self.text("Комбинации складываются.", 16, hint, (W - 240, 622), max_w=206)
-        self.text("За каждую лишнюю комбинацию +0.2 к итогу.", 16, hint, (W - 240, 638), max_w=206)
+        self.text(f"За каждую лишнюю комбинацию +{C.COMBO_COUNT_BONUS:g} к итогу.", 16, hint, (W - 240, 638), max_w=206)
         self.text("[Пробел] спин  [M] звук  [F11] экран", 16, hint, (W - 240, 664), max_w=206)
 
     def draw_particles(self):

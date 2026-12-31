@@ -1,17 +1,23 @@
 """
 Генерирует документы по текущим настройкам config.py (чтобы цифры в них не расходились с игрой):
 
-    python make_docs.py
+    python tools/make_docs.py
 
-  RULES.md          - правила для игроков (для печати)
-  DESIGNER_BRIEF.md - список иконок/текстур/шрифта с размерами для дизайнера
+  docs/RULES.md          - правила для игроков (для печати)
+  docs/DESIGNER_BRIEF.md - список иконок/текстур/шрифта с размерами для дизайнера
 """
+import sys
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+for p in (ROOT, ROOT / "tools"):
+    if str(p) not in sys.path:
+        sys.path.insert(0, str(p))
 
 import config as C
 from engine import payout
 
-ROOT = Path(__file__).resolve().parent
+DOCS = ROOT / "docs"
 W, H = C.DESIGN_SIZE
 CELL, GAP = C.CELL_SIZE, C.CELL_GAP
 PAD = 22                                      # FRAME_PAD в main.py
@@ -238,6 +244,7 @@ def brief() -> str:
 
 
 if __name__ == "__main__":
-    (ROOT / "RULES.md").write_text(rules(), encoding="utf-8")
-    (ROOT / "DESIGNER_BRIEF.md").write_text(brief(), encoding="utf-8")
-    print("RULES.md, DESIGNER_BRIEF.md - готово")
+    DOCS.mkdir(exist_ok=True)
+    (DOCS / "RULES.md").write_text(rules(), encoding="utf-8")
+    (DOCS / "DESIGNER_BRIEF.md").write_text(brief(), encoding="utf-8")
+    print("docs/RULES.md, docs/DESIGNER_BRIEF.md - готово")
