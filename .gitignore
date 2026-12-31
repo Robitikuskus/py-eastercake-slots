@@ -1,0 +1,11 @@
+# Python
+__pycache__/
+*.pyc
+
+# Сборка exe (python build_exe.py)
+build/
+dist/
+*.spec
+
+# Скриншоты безголовой проверки интерфейса (python ui_check.py)
+_shots/
